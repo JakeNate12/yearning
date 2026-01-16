@@ -1,0 +1,36 @@
+#include <iostream>
+#include <chrono>
+#include <thread>
+
+bool isRunning = true;
+
+void Update() {
+    // Handle game logic (movement, AI, physics, etc.)
+    std::cout << "Updating game logic...\n";
+}
+
+void Render() {
+    // Render graphics (if using a graphics library)
+    std::cout << "Rendering frame...\n";
+}
+
+int main() {
+    const int FPS = 60;
+    const int frameDelay = 1000 / FPS;  // milliseconds per frame
+
+    while (isRunning) {
+        auto frameStart = std::chrono::high_resolution_clock::now();
+
+        Update();
+        Render();
+
+        auto frameEnd = std::chrono::high_resolution_clock::now();
+        std::chrono::duration<double, std::milli> frameDuration = frameEnd - frameStart;
+
+        if (frameDuration.count() < frameDelay) {
+            std::this_thread::sleep_for(std::chrono::milliseconds(frameDelay) - frameDuration);
+        }
+    }
+
+    return 0;
+}

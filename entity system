@@ -1,0 +1,30 @@
+#include <iostream>
+#include <vector>
+
+class Entity {
+public:
+    std::string name;
+    int health;
+    int level;
+
+    Entity(std::string n, int h, int l) : name(n), health(h), level(l) {}
+
+    void TakeDamage(int dmg) {
+        health -= dmg;
+        if (health <= 0) {
+            std::cout << name << " has been defeated!\n";
+        } else {
+            std::cout << name << " now has " << health << " HP left.\n";
+        }
+    }
+};
+
+int main() {
+    Entity player("Hero", 100, 1);
+    Entity enemy("Goblin", 30, 1);
+
+    std::cout << player.name << " encounters " << enemy.name << "!\n";
+    enemy.TakeDamage(10);
+
+    return 0;
+}
